@@ -61,9 +61,10 @@ npm run preview      # serves dist/ at http://localhost:4173/Looxr/ (same sub-pa
 
 ## Deploy (GitHub Pages)
 
-1. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. Push to `main`. [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) installs, tests, builds and deploys.
-   You can also run it by hand from the **Actions** tab ("Deploy to GitHub Pages" → *Run workflow*).
+1. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions** (one time).
+2. Deploy with one tap, from your phone too: **Actions → Deploy to GitHub Pages → Run workflow**.
+   Every push to the default branch (`main`, or whichever branch is default) also deploys automatically.
+   [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) installs, tests, builds and deploys.
 3. The site appears at `https://<username>.github.io/<repo-name>/`, here https://kkinnit-o8.github.io/Looxr/.
    The URL is also shown on the workflow run.
 

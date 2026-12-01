@@ -1,10 +1,13 @@
 # Builds the app and publishes it to GitHub Pages.
 # One-time setup: repo Settings → Pages → Build and deployment → Source: "GitHub Actions".
+#
+# Deploys on every push to the repo's default branch (main, or whatever the default is),
+# and with one tap from the Actions tab: "Deploy to GitHub Pages" → "Run workflow".
 name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
   workflow_dispatch:
 
 # The GITHUB_TOKEN needs to read the repo and deploy to Pages (OIDC token for deploy-pages).
@@ -20,6 +23,8 @@ concurrency:
 
 jobs:
   build:
+    # Pushes to other branches are ignored; a manual run deploys the branch you pick.
+    if: github.event_name == 'workflow_dispatch' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
